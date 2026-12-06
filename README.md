@@ -1,64 +1,22 @@
-# ICC La Trinidad
+# ICC La Trinidad — Supabase
 
-Sitio web servido con Node.js/Express y MySQL. Los cambios administrativos de Eventos, Prédicas, Liderazgo, Grupos y Testimonios se guardan en la base de datos. Las imágenes agregadas desde los editores también se guardan en MySQL.
+Frontend original HTML/CSS/JS; backend Node.js/Express; PostgreSQL en Supabase. Node.js 22 o superior.
 
-## Hosting recomendado
+## Configuración local (PowerShell)
+1. Crear un proyecto en https://supabase.com/dashboard. En Connect, copiar la URI de Session pooler (puerto 5432). Sustituir PASSWORD por la contraseña de base de datos, codificada para URL si contiene caracteres especiales.
+2. `Copy-Item .env.example .env`
+3. Editar .env con DATABASE_URL, clave administrativa y secreto de sesión. Generar secreto con `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. Mantener NODE_ENV=development en HTTP local. Si se requiere CA, descargar certificado desde Database Settings e introducirlo en DB_SSL_CA con saltos de línea representados por \n. No desactivar verificación TLS.
+4. `npm install` (genera package-lock.json; incluirlo en el repositorio).
+5. `npm run start:local` y abrir http://localhost:3000.
+6. `npm test -- --runInBand`.
 
-Para GoDaddy, utiliza un **VPS** con Node.js y MySQL. El sitio necesita ejecutar `server.js`; no publiques estos archivos como un sitio estático ni uses GitHub Pages como servidor de producción. Configura HTTPS antes de habilitar la administración.
+Al iniciar, el backend crea las tablas agenda_events, editable_pages, admin_images con RLS y revocación de acceso anon/authenticated. Importa agenda.json y el contenido main de las páginas editables sin sobrescribir datos existentes. No se requiere SQL manual ni API key. Se espera un proyecto Supabase nuevo o dedicado, usando la conexión del propietario postgres. Desactivar Data API si no se necesita para otros usos.
 
-## Requisitos
+## Railway y GoDaddy
+Subir el proyecto a GitHub privado sin .env ni node_modules. Crear un servicio Railway desde el repositorio. En Variables definir DATABASE_URL, AGENDA_ADMIN_PASSWORD, ADMIN_SESSION_SECRET, NODE_ENV=production y DB_SSL_CA si es necesario. Railway asigna PORT. Generar dominio público, probar y luego agregar dominio personalizado; copiar los registros DNS exactos de Railway en GoDaddy. Mantener HTTPS para las cookies administrativas. No subir secretos al repositorio.
 
-- Node.js 18+
-- MySQL 8+ (o una versión MySQL compatible)
+## Administración y límites
+El acceso Administrar sigue en Eventos, Prédicas, Liderazgo, Grupos y Testimonios. Las imágenes nuevas se guardan en PostgreSQL como BYTEA, no en Storage; límite original 5 MB por imagen. Para muchas imágenes conviene migrar a Storage. No se migraron datos de una instancia MySQL externa: si existen ediciones previas fuera del ZIP, exportarlas antes de migrar. Antes de abrir al público, probar login, edición, imágenes, persistencia tras reinicio y revisar protección contra intentos de login y HTML administrativo. Configurar copias de seguridad.
 
-## Configuración
-
-1. Crea una base de datos MySQL y un usuario con permisos sobre esa base.
-2. Instala dependencias:
-
-   ```bash
-   npm install
-   ```
-
-3. Configura estas variables de entorno en el VPS:
-
-   - `DB_HOST`: servidor MySQL.
-   - `DB_PORT`: puerto MySQL (normalmente `3306`).
-   - `DB_NAME`: nombre de la base de datos.
-   - `DB_USER`: usuario de la base de datos.
-   - `DB_PASSWORD`: contraseña de la base de datos.
-   - `AGENDA_ADMIN_PASSWORD`: clave fuerte para el panel de administración.
-   - `ADMIN_SESSION_SECRET`: secreto aleatorio largo para firmar las sesiones.
-   - `NODE_ENV`: `production`.
-   - `PORT`: puerto asignado al servidor, si GoDaddy no usa `3000`.
-
-   No guardes estas credenciales en el repositorio ni las compartas en el navegador.
-
-4. Inicia el sitio:
-
-   ```bash
-   npm start
-   ```
-
-En el primer inicio se crean las tablas `agenda_events`, `editable_pages` y `admin_images`. Los eventos iniciales se importan de `agenda.json`; las cuatro páginas editables se inicializan desde sus archivos HTML. Después de esa primera carga, MySQL es la fuente de verdad y las ediciones no modifican archivos ni crean commits en GitHub.
-
-## Administración
-
-En Eventos, Prédicas, Liderazgo, Grupos y Testimonios, abre **Administrar** en el pie de página e inicia sesión con `AGENDA_ADMIN_PASSWORD`. Las sesiones se guardan en una cookie `HttpOnly` y expiran después de ocho horas. Los cambios de eventos, contenido de páginas e imágenes se envían al servidor y se persisten en MySQL.
-
-## Desarrollo local
-
-Configura las variables de conexión MySQL y la clave de administración en la terminal antes de ejecutar:
-
-```powershell
-$env:DB_HOST = "127.0.0.1"
-$env:DB_PORT = "3306"
-$env:DB_NAME = "icc_la_trinidad"
-$env:DB_USER = "icc_admin"
-$env:DB_PASSWORD = "tu-clave-local"
-$env:AGENDA_ADMIN_PASSWORD = "clave-local-fuerte"
-$env:ADMIN_SESSION_SECRET = "secreto-local-largo-y-aleatorio"
-npm.cmd start
-```
-
-La aplicación inicia con `npm start`; las pruebas se ejecutan con `npm test`.
+## Validación
+Se revisó sintaxis JavaScript. No se pudo instalar dependencias en el entorno de preparación por falta de acceso al registro npm; no se ejecutaron Jest ni una conexión Supabase real. El lockfile MySQL antiguo se retiró para regenerarlo con npm install.

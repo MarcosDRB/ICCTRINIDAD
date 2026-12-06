@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "description": "Sitio ICC La Trinidad con agenda compartida editable por pastor",
-  "main": "server.js",
+  "main": "backend/server.js",
   "scripts": {
-    "start": "node server.js",
+    "start": "node backend/server.js",
     "test": "jest",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "start:local": "node --env-file=.env backend/server.js"
   },
   "jest": {
     "testEnvironment": "node",
@@ -15,17 +16,20 @@
       "**/tests/**/*.test.js"
     ],
     "collectCoverageFrom": [
-      "server.js",
-      "scripts.js"
+      "backend/server.js",
+      "frontend/js/scripts.js"
     ]
   },
   "dependencies": {
     "express": "^4.19.2",
-    "mysql2": "^3.14.1"
+    "pg": "^8.16.3"
   },
   "devDependencies": {
     "jest": "^29.7.0",
     "jest-environment-jsdom": "^29.7.0",
     "supertest": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
