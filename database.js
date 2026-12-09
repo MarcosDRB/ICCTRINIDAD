@@ -3,7 +3,7 @@ const path = require('path');
 const crypto = require('crypto');
 const mysql = require('mysql2/promise');
 
-const editablePages = ['predicas', 'liderazgo', 'grupos', 'testimonios'];
+const editablePages = ['predicas', 'liderazgo', 'grupos', 'testimonios', 'adolescentes', 'ninos'];
 let pool;
 
 function getPool() {

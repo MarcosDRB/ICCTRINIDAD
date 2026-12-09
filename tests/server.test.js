@@ -27,7 +27,11 @@ function createDatabase() {
         theme: '',
         posterLabel: ''
     }];
-    pages = new Map([['predicas', { contentHtml: '<section>Contenido</section>', revision: 1 }]]);
+    pages = new Map([
+        ['predicas', { contentHtml: '<section>Contenido</section>', revision: 1 }],
+        ['adolescentes', { contentHtml: '<section>Ministerio de adolescentes</section>', revision: 1 }],
+        ['ninos', { contentHtml: '<section>Ministerio de niños</section>', revision: 1 }]
+    ]);
     images = new Map();
     database = {
         getEvents: jest.fn(async () => events),
@@ -150,6 +154,26 @@ describe('page content API', () => {
 
         expect(response.status).toBe(200);
         expect(response.body).toEqual({ contentHtml: '<section>Contenido</section>', revision: 1 });
+    });
+
+    test('serves the adolescent ministry page through its content editor API', async () => {
+        const response = await request(server.app).get('/api/pages/adolescentes');
+
+        expect(response.status).toBe(200);
+        expect(response.body).toEqual({
+            contentHtml: '<section>Ministerio de adolescentes</section>',
+            revision: 1
+        });
+    });
+
+    test('serves the children ministry page through its content editor API', async () => {
+        const response = await request(server.app).get('/api/pages/ninos');
+
+        expect(response.status).toBe(200);
+        expect(response.body).toEqual({
+            contentHtml: '<section>Ministerio de niños</section>',
+            revision: 1
+        });
     });
 
     test('does not expose pages outside the editable allowlist', async () => {

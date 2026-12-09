@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Grupos — ICC La Trinidad</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="tailwind.css" />
     <link rel="icon" href="media/logo-favicon.png" />
     <link rel="stylesheet" href="styles.css" />
 </head>
@@ -54,18 +54,23 @@
             <h2 class="text-2xl font-semibold">Grupos y Equipos</h2>
             <p class="mt-2 text-sm">Galería de fotos de los grupos de niños, jóvenes y ministerios.</p>
             <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="photo-card no-lightbox"><img class="person-photo"
-                        src="media/IMAGENES%20QUE%20DEBES%20UTILIZAR%20SEGUN%20LA%20ESTRUCTURA%20DADA%20EN%20EL%20PDF/IMAGEN1.jpeg" alt="Actividad con niños" />
+                <a class="photo-card no-lightbox" href="ninos.html"
+                    aria-label="Conoce el ministerio de niños">
+                    <img class="person-photo" src="media/ministerio-ninos-ovejitas.png"
+                        alt="Niños del ministerio Ovejitas de amor" />
                     <div class="person-caption">Grupo de niños</div>
-                </div>
-                <div class="photo-card no-lightbox"><img class="person-photo"
-                        src="media/imagen1.jpeg" alt="Campamento de jóvenes" />
+                </a>
+                <a class="photo-card no-lightbox" href="adolescentes.html"
+                    aria-label="Conoce el ministerio de adolescentes">
+                    <img class="person-photo" src="media/imagen1.jpeg" alt="Campamento de jóvenes" />
                     <div class="person-caption">Grupo de jóvenes</div>
-                </div>
-                <div class="photo-card no-lightbox"><img class="person-photo"
-                        src="media/inicio-imagen3.jpeg" alt="Comunidad reunida en adoración" />
-                    <div class="person-caption">Ministerio de apoyo</div>
-                </div>
+                </a>
+                <a class="photo-card no-lightbox" href="impacto-gracia.html"
+                    aria-label="Conoce el ministerio Impacto de Gracia">
+                    <img class="person-photo" src="media/inicio-imagen3.jpeg"
+                        alt="Comunidad reunida en adoración" />
+                    <div class="person-caption">Impacto de Gracia</div>
+                </a>
                 <div class="photo-card no-lightbox"><img class="person-photo"
                         src="media/IMAGENES%20QUE%20DEBES%20UTILIZAR%20SEGUN%20LA%20ESTRUCTURA%20DADA%20EN%20EL%20PDF/IMAGEN3.jpeg" alt="Equipo de servicio" />
                     <div class="person-caption">Equipo de servicio</div>
